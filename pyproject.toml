@@ -1,0 +1,35 @@
+[project]
+name = "portfolio-backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [{ name = "andregarcia0412", email = "andregarcia0412@gmail.com" }]
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.165.2",
+    "google-genai>=3.8.0",
+    "langchain>=1.5.2",
+    "langchain-google-genai>=4.6.0",
+    "qdrant-client>=1.20.0",
+]
+
+[dependency-groups]
+dev = ["poethepoet>=0.49.0", "ruff>=0.17.6"]
+
+[tool.poe.tasks]
+lint = { cmd = "ruff check", help = "Verifies code with ruff" }
+format = { cmd = "ruff format", help = "Formats code with ruff" }
+run = { cmd = "python -m app.main", help = "Runs API in dev mode" }
+check = { sequence = ["lint"], help = "Lint" }
+
+[tool.poe.tasks.fix]
+help = "Formats code"
+sequence = ["format", { cmd = "ruff check --fix" }]
+
+[tool.ruff]
+line-length = 79
+extend-exclude = ['migrations']
+
+[tool.ruff.lint]
+preview = true
+select = ['I', 'F', 'E', 'W', 'PL', 'PT']
