@@ -8,6 +8,7 @@ from app.api import api_router
 from app.modules.rag.loader import index
 from app.shared.config.settings import get_settings
 from app.shared.config.vectorstore import get_vectorstore
+from app.shared.exception.exception_handlers import register_exception_handlers
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -29,7 +30,14 @@ async def lifespan(app: FastAPI):
 
     vectorstore = get_vectorstore()
     if vectorstore._collection.count() == 0:
-        index(vectorstore)
+        logger.info("RAG: indexing vector store")
+        total = index(vectorstore)
+        logger.info("RAG: %s chunks indexed", total)
+    else:
+        logger.info(
+            "RAG: %s chunks already in db", vectorstore._collection.count()
+        )
+
     app.state.vectorstore = vectorstore
 
     yield
@@ -43,6 +51,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+register_exception_handlers(app)
 app.include_router(api_router)
 
 
