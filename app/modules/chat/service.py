@@ -2,18 +2,15 @@ from typing import Annotated
 
 from fastapi.params import Depends
 from langchain_core.language_models import BaseChatModel
-from langchain_core.prompts import ChatPromptTemplate
 
 from app.modules.rag.service import RagService, RagServiceDep
 from app.shared.config.llm import get_llm
 from app.shared.config.settings import get_settings
 
-from .constants.prompt import prompt_template
+from .constants.prompt import PROMPT
 from .schema import ChatRequest, ChatResponse
 
 settings = get_settings()
-
-PROMPT = ChatPromptTemplate.from_template(prompt_template)
 
 
 class ChatService:
