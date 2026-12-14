@@ -1,7 +1,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import SecretStr
+from pydantic import SecretStr, computed_field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -22,8 +22,23 @@ class Settings(BaseSettings):
     CHROMA_PORT: int = 8000
     CHROMA_DIR: str = "db"
 
+    REDIS_HOST: str = "localhost"
+    REDIS_PORT: int = 6379
+    REDIS_DB: int = 0
+    REDIS_PASSWORD: SecretStr | None = None
+
     BASE_FOLDER: str = "app/base"
     INGEST_API_KEY: str
+
+    @computed_field
+    @property
+    def REDIS_URL(self) -> str:
+        auth = (
+            f":{self.REDIS_PASSWORD.get_secret_value()}@"
+            if self.REDIS_PASSWORD
+            else ""
+        )
+        return f"redis://{auth}{self.REDIS_HOST}:{self.REDIS_PORT}/{self.REDIS_DB}"
 
 
 @lru_cache
