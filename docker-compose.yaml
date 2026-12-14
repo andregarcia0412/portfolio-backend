@@ -1,0 +1,10 @@
+services:
+  chroma:
+    image: chromadb/chroma:1.0.0
+    volumes:
+      - chroma-data:/data
+    ports:
+      - "8000:8000"
+
+volumes:
+  chroma-data:

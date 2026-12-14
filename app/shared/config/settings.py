@@ -1,4 +1,5 @@
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -16,7 +17,11 @@ class Settings(BaseSettings):
     EMBEDDING_MODEL: str = "models/gemini-embedding-001"
     CHAT_MODEL: str = "gemini-3.5-flash-lite"
 
+    CHROMA_RUN_MODE: Literal["embedded", "client"] = "embedded"
+    CHROMA_HOST: str = "localhost"
+    CHROMA_PORT: int = 8000
     CHROMA_DIR: str = "db"
+
     BASE_FOLDER: str = "app/base"
     INGEST_API_KEY: str
 
