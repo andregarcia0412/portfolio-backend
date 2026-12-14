@@ -1,5 +1,7 @@
 from functools import lru_cache
+from typing import Annotated
 
+from fastapi.params import Depends
 from langchain_core.chat_history import BaseChatMessageHistory
 from langchain_redis import RedisChatMessageHistory
 from redis import Redis
@@ -23,3 +25,6 @@ class RedisHistoryStore:
 @lru_cache
 def get_history_store() -> RedisHistoryStore:
     return RedisHistoryStore(Redis.from_url(settings.REDIS_URL))
+
+
+RedisHistoryStoreDep = Annotated[RedisHistoryStore, Depends(get_history_store)]
