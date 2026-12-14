@@ -5,10 +5,13 @@ import uvicorn
 from fastapi import FastAPI
 
 from app.api import api_router
-from app.shared.config.settings import Settings
+from app.modules.rag.loader import index
+from app.shared.config.settings import get_settings
+from app.shared.config.vectorstore import get_vectorstore
 
-settings = Settings()
 logger = logging.getLogger("uvicorn.error")
+
+settings = get_settings()
 
 
 @asynccontextmanager
@@ -23,6 +26,12 @@ async def lifespan(app: FastAPI):
         "API Docs at http://localhost:%s/docs",
         settings.PORT,
     )
+
+    vectorstore = get_vectorstore()
+    if vectorstore._collection.count() == 0:
+        index(vectorstore)
+    app.state.vectorstore = vectorstore
+
     yield
     logger.info("%s API killed", app.title)
 

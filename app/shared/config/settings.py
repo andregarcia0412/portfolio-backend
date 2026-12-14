@@ -1,3 +1,5 @@
+from functools import lru_cache
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -10,4 +12,14 @@ class Settings(BaseSettings):
     APP_VERSION: str
 
     GOOGLE_API_KEY: str
-    GOOGLE_MODEL: str = "gemini-3.5-flash-lite"
+    EMBEDDING_MODEL: str = "models/gemini-embedding-001"
+    CHAT_MODEL: str = "gemini-3.5-flash-lite"
+
+    CHROMA_DIR: str = "db"
+    BASE_FOLDER: str = "app/base"
+    INGEST_API_KEY: str
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
