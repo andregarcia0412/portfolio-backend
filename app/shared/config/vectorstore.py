@@ -13,7 +13,8 @@ def get_vectorstore() -> Chroma:
     return Chroma(
         collection_name="base",
         embedding_function=GoogleGenerativeAIEmbeddings(
-            model=settings.EMBEDDING_MODEL
+            model=settings.EMBEDDING_MODEL,
+            api_key=settings.GOOGLE_API_KEY,
         ),
         persist_directory=settings.CHROMA_DIR,
     )

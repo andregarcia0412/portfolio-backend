@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -11,7 +12,7 @@ class Settings(BaseSettings):
     PORT: int = 8080
     APP_VERSION: str
 
-    GOOGLE_API_KEY: str
+    GOOGLE_API_KEY: SecretStr
     EMBEDDING_MODEL: str = "models/gemini-embedding-001"
     CHAT_MODEL: str = "gemini-3.5-flash-lite"
 
