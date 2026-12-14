@@ -1,3 +1,4 @@
+import time
 from pathlib import Path
 
 from langchain_chroma import Chroma
@@ -11,6 +12,7 @@ from langchain_text_splitters import (
 from app.shared.config.settings import get_settings
 
 settings = get_settings()
+BATCH_SIZE = 90
 
 HEADERS = [("#", "h1"), ("##", "h2"), ("###", "h3")]
 
@@ -50,6 +52,9 @@ def index(vectorstore: Chroma) -> int:
         raise ValueError(f"No .md files found in {settings.BASE_FOLDER}")
 
     vectorstore.reset_collection()
-    vectorstore.add_documents(chunks)
+    for i in range(0, len(chunks), BATCH_SIZE):
+        vectorstore.add_documents(chunks[i : i + BATCH_SIZE])
+        if i + BATCH_SIZE < len(chunks):
+            time.sleep(60)
 
     return len(chunks)
