@@ -32,7 +32,16 @@ def _load_docs() -> list[Document]:
 
 
 def _chunkerize(documents: list[Document]) -> list[Document]:
-    return _splitter.split_documents(documents)
+    chunks = _splitter.split_documents(documents)
+    for chunk in chunks:
+        path = " > ".join(
+            chunk.metadata[h]
+            for h in ("h1", "h2", "h3")
+            if h in chunk.metadata
+        )
+        if path:
+            chunk.page_content = f"{path}\n\n{chunk.page_content}"
+    return chunks
 
 
 def index(vectorstore: Chroma) -> int:
