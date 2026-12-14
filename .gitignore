@@ -13,5 +13,4 @@ wheels/
 .env
 
 # Rag
-base
 db
