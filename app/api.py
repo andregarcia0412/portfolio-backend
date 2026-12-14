@@ -3,6 +3,7 @@ from typing import Literal
 from fastapi import APIRouter
 from pydantic import BaseModel
 
+from app.modules.chat.router import router as chat_router
 from app.modules.rag.router import router as rag_router
 
 
@@ -19,3 +20,4 @@ def health():
 
 
 api_router.include_router(rag_router)
+api_router.include_router(chat_router)
