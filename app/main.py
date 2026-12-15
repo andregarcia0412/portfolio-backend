@@ -12,6 +12,9 @@ from app.shared.exception.exception_handlers import register_exception_handlers
 from app.shared.security.rate_limit import limiter
 
 logger = logging.getLogger("uvicorn.error")
+logging.basicConfig(
+    level=logging.INFO, format="%(levelname)s:     %(name)s - %(message)s"
+)
 
 settings = get_settings()
 
