@@ -1,12 +1,17 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Query, status
+from fastapi import APIRouter, Depends, Query, status
 
 from app.modules.rag.service import RagServiceDep
+from app.shared.security.verify_key import verify_api_key
 
 from .schema import IngestResponse, SearchResponse
 
-router = APIRouter(prefix="/rag", tags=["rag"])
+router = APIRouter(
+    prefix="/rag",
+    tags=["rag"],
+    dependencies=[Depends(verify_api_key)],
+)
 
 
 @router.post(

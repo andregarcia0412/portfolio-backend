@@ -14,6 +14,12 @@ class BadRequestError(AppError):
     message = "Bad Request"
 
 
+class UnauthorizedError(AppError):
+    status_code = 401
+    code = "unauthorized"
+    message = "Unauthorized"
+
+
 class ServiceUnavailableError(AppError):
     status_code = 503
     code = "service_unavailable"

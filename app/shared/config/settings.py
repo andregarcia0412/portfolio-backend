@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     REDIS_PASSWORD: SecretStr | None = None
 
     BASE_FOLDER: str = "app/base"
-    INGEST_API_KEY: str
+    INTERNAL_API_KEY: str
 
     @computed_field
     @property
