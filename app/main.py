@@ -9,6 +9,7 @@ from app.modules.rag.loader import index
 from app.shared.config.settings import get_settings
 from app.shared.config.vectorstore import get_vectorstore
 from app.shared.exception.exception_handlers import register_exception_handlers
+from app.shared.security.rate_limit import limiter
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -50,6 +51,9 @@ app = FastAPI(
     docs_url="/docs",
     lifespan=lifespan,
 )
+
+app.state.limiter = limiter
+
 
 register_exception_handlers(app)
 app.include_router(api_router)
