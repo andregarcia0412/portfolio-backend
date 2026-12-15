@@ -7,6 +7,7 @@ from app.shared.config.vectorstore import get_vectorstore
 from app.shared.exception.exceptions import BadRequestError
 
 from .loader import index
+from .schema import ChunkMetadata
 
 
 class RagService:
@@ -27,7 +28,7 @@ class RagService:
         return [
             SearchResponse(
                 content=doc.page_content,
-                metadata=doc.metadata,
+                metadata=ChunkMetadata.model_validate(doc.metadata),
                 score=score,
             )
             for doc, score in result

@@ -1,20 +1,18 @@
 import uuid
 from typing import Annotated
 
-from fastapi.params import Depends
+from fastapi import Depends
 from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import AIMessage, HumanMessage, trim_messages
 
 from app.modules.rag.service import RagService, RagServiceDep
 from app.shared.config.llm import get_llm
-from app.shared.config.settings import get_settings
 
 from .constants.prompt import PROMPT
 from .history import RedisHistoryStore, RedisHistoryStoreDep
 from .schema import ChatRequest, ChatResponse
 
 MAX_HISTORY_MESSAGES = 10
-
-settings = get_settings()
 
 
 class ChatService:
@@ -30,24 +28,47 @@ class ChatService:
 
     def chat(self, data: ChatRequest) -> ChatResponse:
         session_id = data.session_id or str(uuid.uuid4())
-        results = self.rag_service.search(data.question, k=6)
+        history = self.histories.get(session_id)
 
-        if not results:
-            return ChatResponse(
-                answer="Não encontrei informações sobre isso no portfólio.",
-                session_id=session_id,
+        past = trim_messages(
+            history.messages,
+            max_tokens=MAX_HISTORY_MESSAGES,
+            token_counter=len,
+            strategy="last",
+            start_on="human",
+        )
+
+        last_question = next(
+            (
+                message.content
+                for message in reversed(past)
+                if isinstance(message, HumanMessage)
+            ),
+            "",
+        )
+        results = self.rag_service.search(
+            f"{last_question}\n{data.question}".strip(), k=6
+        )
+
+        knowledge_base = (
+            "\n\n".join(
+                f'<excerpt project="{r.metadata.h1 or "unknown"}">\n{r.content}\n</excerpt>'
+                for r in results
             )
-
-        knowledge_base = "\n\n----\n\n".join(
-            result.content for result in results
+            or "(no relevant excerpts)"
         )
 
         prompt = PROMPT.invoke(
-            {"question": data.question, "knowledge_base": knowledge_base}
+            {
+                "question": data.question,
+                "knowledge_base": knowledge_base,
+                "history": past,
+            }
         )
-        return ChatResponse(
-            answer=self.llm.invoke(prompt).text, session_id=session_id
-        )
+        answer = self.llm.invoke(prompt).text
+
+        history.add_messages([HumanMessage(data.question), AIMessage(answer)])
+        return ChatResponse(answer=answer, session_id=session_id)
 
 
 def get_chat_service(

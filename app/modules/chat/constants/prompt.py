@@ -43,8 +43,7 @@ contacting him directly."""
 PROMPT = ChatPromptTemplate.from_messages(
     [
         ("system", SYSTEM),
-        # TODO: implement history
-        # MessagesPlaceholder("history"),
+        MessagesPlaceholder("history"),
         ("human", "{question}"),
     ]
 )
