@@ -12,3 +12,9 @@ class BadRequestError(AppError):
     status_code = 400
     code = "bad_request"
     message = "Bad Request"
+
+
+class ServiceUnavailableError(AppError):
+    status_code = 503
+    code = "service_unavailable"
+    message = "Service Unavailable"
