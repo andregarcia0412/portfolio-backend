@@ -1,11 +1,6 @@
 # Portfolio Projects — Index
 
-This is the complete list of all projects in André Paiva Garcia's portfolio
-(lista completa de todos os projetos do André). There are 17 projects:
-Online Judge, ToraxScan AI, HEp-2 Cell Classification, ShortyURL, Todo List,
-LookUp, GitStats CLI, Plate Identifier, Music App, Midnight Magic, SinVision,
-Lastro, Expenses API, F1 Data Analysis, CountryList, Logic Calculator and
-Compartilha Mais. GitHub profile: https://github.com/andregarcia0412
+This is the list of projects in André Paiva Garcia's portfolio. Each project has its own file with full details (description, how it works, technologies and links). GitHub profile: https://github.com/andregarcia0412
 
 ## All projects at a glance
 
@@ -28,20 +23,22 @@ Compartilha Mais. GitHub profile: https://github.com/andregarcia0412
 | CountryList | Android app that lists the world's countries, filters them by continent and shows details from the REST Countries API | Mobile (native Android) | Kotlin, Jetpack Compose, Retrofit, Coil | Solo | University coursework |
 | Logic Calculator (Calculadora Lógica) | Desktop calculator that validates propositional formulas, builds their truth tables and classifies them as tautology, contradiction or contingency | Desktop app | Java, Swing | Team of 3 | Course "Resolução de Problemas de Natureza Discreta" (UNIFOR) |
 | Compartilha Mais | Referral web app where users earn points and levels for friends who sign up through their link | Full-stack | Spring Boot, JDBC, MySQL, vanilla JavaScript | Solo | Vortex – UNIFOR selection process |
+| Portfolio Backend | RAG chat API behind the AI assistant on André's portfolio website: answers questions about his projects grounded only in his own documentation | Backend + AI | FastAPI, LangChain, Google Gemini, ChromaDB, Redis, Docker | Solo | Personal project |
+| Platinado | Virtual game shelf: users log status, hours, dates, star rating and notes for games from a shared catalogue | Full-stack | Spring Boot, Spring Security, MySQL, Flyway, Redis, MinIO, Angular, Tailwind | Solo | Study project on design patterns (GoF and GRASP), in development |
 
 ## Projects grouped by area
 
-- **Artificial intelligence and machine learning:** HEp-2 Cell Classification, ToraxScan AI, SinVision, Lastro, Online Judge (AI tutor and complexity analysis).
+- **Artificial intelligence and machine learning:** HEp-2 Cell Classification, ToraxScan AI, SinVision, Lastro, Online Judge (AI tutor and complexity analysis), Portfolio Backend (RAG assistant).
 - **Medical imaging:** HEp-2 Cell Classification, ToraxScan AI.
-- **LLMs and AI agents:** Lastro (multi-agent pipeline with grounded citations), SinVision (dashboard assistant), Online Judge (custom Ollama models).
-- **Backend and APIs:** Online Judge, ShortyURL, Todo List, LookUp, ToraxScan AI, Lastro, Expenses API, Compartilha Mais.
-- **Full-stack web:** Online Judge, ShortyURL, LookUp, ToraxScan AI, Lastro, Compartilha Mais.
+- **LLMs and AI agents:** Lastro (multi-agent pipeline with grounded citations), SinVision (dashboard assistant), Online Judge (custom Ollama models), Portfolio Backend (RAG chat assistant with Gemini and ChromaDB).
+- **Backend and APIs:** Online Judge, ShortyURL, Todo List, LookUp, ToraxScan AI, Lastro, Expenses API, Compartilha Mais, Portfolio Backend, Platinado.
+- **Full-stack web:** Online Judge, ShortyURL, LookUp, ToraxScan AI, Lastro, Compartilha Mais, Platinado.
 - **Mobile:** LookUp (React Native + Expo), CountryList (native Android with Kotlin + Jetpack Compose).
 - **Frontend:** Plate Identifier, plus the frontends of the full-stack projects.
 - **Data science and time series:** SinVision.
 - **Data analysis and dashboards:** F1 Data Analysis, SinVision.
 - **Systems and low-level programming:** GitStats CLI (C++).
-- **Java, data structures and OOP:** Music App, Midnight Magic, Logic Calculator, Compartilha Mais (Spring Boot).
+- **Java, data structures and OOP:** Music App, Midnight Magic, Logic Calculator, Compartilha Mais (Spring Boot), Platinado (Spring Boot, GoF and GRASP patterns).
 - **Algorithms, parsing and discrete math:** Logic Calculator (shunting-yard, truth tables, propositional logic).
 - **Desktop apps:** Logic Calculator, Midnight Magic (both Java Swing).
 - **Games:** Midnight Magic.
@@ -50,10 +47,11 @@ Compartilha Mais. GitHub profile: https://github.com/andregarcia0412
 
 - **NestJS:** Online Judge, ShortyURL, LookUp, ToraxScan AI.
 - **Express:** Todo List, Expenses API.
-- **Spring Boot:** Compartilha Mais.
-- **FastAPI:** Lastro, Online Judge (LLM microservice).
+- **Spring Boot:** Compartilha Mais, Platinado.
+- **FastAPI:** Lastro, Online Judge (LLM microservice), Portfolio Backend.
 - **Flask:** ToraxScan AI (AI microservice).
 - **React:** Online Judge, ShortyURL, LookUp, ToraxScan AI, Plate Identifier, Lastro, Todo List.
+- **Angular:** Platinado.
 - **React Native / Expo:** LookUp.
 - **Kotlin / Jetpack Compose (Android):** CountryList.
 - **Vanilla JavaScript (no framework):** Compartilha Mais.
@@ -64,17 +62,22 @@ Compartilha Mais. GitHub profile: https://github.com/andregarcia0412
 - **PyTorch:** HEp-2 Cell Classification, ToraxScan AI.
 - **scikit-learn:** SinVision, HEp-2 Cell Classification (metrics).
 - **Ollama / LLMs:** Online Judge, SinVision, Lastro.
+- **Google Gemini:** Portfolio Backend (chat model and embeddings).
+- **LangChain:** Portfolio Backend.
+- **RAG / vector databases (ChromaDB):** Portfolio Backend.
 - **Prisma:** Todo List, Expenses API.
 - **Zod:** Todo List, Expenses API, ShortyURL (frontend).
 - **PostgreSQL:** Online Judge, LookUp, Todo List, ToraxScan AI.
-- **MySQL:** Expenses API, Compartilha Mais.
+- **MySQL:** Expenses API, Compartilha Mais, Platinado.
+- **Flyway:** Platinado.
 - **MongoDB:** ShortyURL, Lastro.
-- **Redis:** Todo List.
-- **Docker / Docker Compose:** Online Judge, ShortyURL, Todo List, LookUp, ToraxScan AI, Lastro, Expenses API.
-- **TypeScript:** Online Judge, ShortyURL, Todo List, LookUp, ToraxScan AI, Plate Identifier, Lastro.
+- **Redis:** Todo List, Portfolio Backend, Platinado.
+- **S3 / MinIO object storage:** Todo List, Platinado.
+- **Docker / Docker Compose:** Online Judge, ShortyURL, Todo List, LookUp, ToraxScan AI, Lastro, Expenses API, Portfolio Backend, Platinado (infrastructure).
+- **TypeScript:** Online Judge, ShortyURL, Todo List, LookUp, ToraxScan AI, Plate Identifier, Lastro, Platinado.
 - **JavaScript:** Expenses API, Compartilha Mais.
-- **Python:** HEp-2 Cell Classification, ToraxScan AI, SinVision, Lastro, Online Judge, F1 Data Analysis.
-- **Java:** Music App, Midnight Magic, Logic Calculator, Compartilha Mais.
+- **Python:** HEp-2 Cell Classification, ToraxScan AI, SinVision, Lastro, Online Judge, F1 Data Analysis, Portfolio Backend.
+- **Java:** Music App, Midnight Magic, Logic Calculator, Compartilha Mais, Platinado.
 - **Kotlin:** CountryList.
 - **C++:** GitStats CLI.
 
@@ -111,3 +114,5 @@ Compartilha Mais. GitHub profile: https://github.com/andregarcia0412
 - `country-list.md`
 - `logic-calculator.md`
 - `compartilha-mais.md`
+- `portfolio-backend.md`
+- `platinado.md`
