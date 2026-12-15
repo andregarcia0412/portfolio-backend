@@ -23,7 +23,10 @@ class RagService:
 
     def ingest(self) -> IngestResponse:
         try:
-            return IngestResponse(chunks=index(self.vectorstore))
+            logger.info("RAG: indexing vector store")
+            total = index(self.vectorstore)
+            logger.info("RAG: %s chunks indexed", total)
+            return IngestResponse(chunks=total)
         except ValueError as e:
             raise BadRequestError(str(e))
 
