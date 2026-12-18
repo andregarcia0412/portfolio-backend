@@ -2,6 +2,8 @@
 
 This is the list of projects in André Paiva Garcia's portfolio. Each project has its own file with full details (description, how it works, technologies and links). GitHub profile: https://github.com/andregarcia0412
 
+André's background — education, professional experience (Laboratório Vortex and PET-Saúde), technical skills, publications, awards and extracurricular activities — is in `about-andre.md`.
+
 ## All projects at a glance
 
 | Project | One-line description | Type | Main technologies | Solo or team | Context |
@@ -97,6 +99,7 @@ This is the list of projects in André Paiva Garcia's portfolio. Each project ha
 
 ## Files
 
+- `about-andre.md` (profile and résumé, not a project)
 - `online-judge.md`
 - `toraxscan-ai.md`
 - `hep2-cell-classification.md`
